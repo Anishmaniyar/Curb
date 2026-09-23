@@ -4,6 +4,7 @@ const luaScript = `
 local capacity = tonumber(ARGV[1])
 local refillRate = tonumber(ARGV[2])
 local now = tonumber(ARGV[3])
+local TTL = capacity / refillRate 
 
 -- Check whether the bucket exists
 local currentToken = redis.call("HGET", KEYS[1], "currentToken")
@@ -20,7 +21,7 @@ if currentToken == false then
         "lastRefill", now
     )
 
-    redis.call("EXPIRE", KEYS[1], 3600)
+    redis.call("EXPIRE", KEYS[1], TTL)
 
     return {1, currentToken}
 end

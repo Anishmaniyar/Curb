@@ -1,5 +1,26 @@
 import redisClient from "../../redis/client.js";
 
+const luaScript = `
+  local count = redis.call("INCR", KEYS[1])
+
+  local maxRequests = tonumber(ARGV[1])
+  local windowSeconds = tonumber(ARGV[2])
+
+  if count == 1 then 
+    redis.call("EXPIRE", KEYS[1], windowSeconds)
+  
+  end
+
+  if count <= maxRequests then
+    return {
+      1,
+      maxRequests - count
+    }
+  else 
+    return {0, 0}
+  end
+`;
+
 interface FixedWindowCounterOptions {
   id: string;
   method: string;
@@ -19,25 +40,15 @@ export const fixedWindowCounter = async ({
   // Create a unique key for this user's endpoint
   const key = `${id}:${method}:${endpoint}`;
 
-  // Increment the request counter
-  const count = await redisClient.incr(key);
+  const result = await redisClient.eval(luaScript, {
+    keys: [key],
+    arguments: [String(policy.maxRequests), String(policy.windowSeconds)],
+  });
 
-  // First request means a new fixed window has started
-  if (count === 1) {
-    await redisClient.expire(key, policy.windowSeconds);
-  }
+  const [allowed, remainingCount] = result as [number, number];
 
-  // Check whether request is within the limit
-  if (count <= policy.maxRequests) {
-    return {
-      allowed: true,
-      remaining: policy.maxRequests - count,
-    };
-  }
-
-  // Rate limit exceeded
   return {
-    allowed: false,
-    remaining: 0,
+    allowed: allowed === 1,
+    remaining: remainingCount,
   };
 };
