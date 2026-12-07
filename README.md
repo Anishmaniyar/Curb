@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Curb — Distributed Rate Limiter
 
 Curb enforces API rate limits across stateless application instances using shared Redis state.
