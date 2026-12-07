@@ -1,6 +1,6 @@
 import app from "./app.js";
 import { env } from "./config/env.config.js";
-import redisClient from "./redis/client.js";
+import redisClient from "./infrastructure/redis/client.js";
 
 const PORT = env.port;
 

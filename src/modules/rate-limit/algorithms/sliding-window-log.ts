@@ -1,4 +1,4 @@
-import redisClient from "../../redis/client.js";
+import redisClient from "../../../infrastructure/redis/client.js";
 
 const luaScript = `
 local maxRequests = tonumber(ARGV[1])
