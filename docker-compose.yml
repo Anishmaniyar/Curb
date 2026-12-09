@@ -1,0 +1,5 @@
+name: "curb"
+
+include:
+  - docker/postgres/compose.yml
+  - docker/redis/compose.yml
