@@ -3,6 +3,16 @@ import { env } from "../../config/env.config.js";
 
 const redisClient = createClient({
   url: env.redisUrl,
+  socket: {
+    connectTimeout: 5000,
+    // Reconnect with backoff
+    reconnectStrategy: (retries) => {
+      if (retries > 10) return new Error("Redis reconnection failed");
+      return Math.min(retries * 100, 3000);
+    },
+  },
+  // Command timeout: fail fast if Redis doesn't respond
+  commandsQueueMaxLength: 1000,
 });
 
 redisClient.on("error", (err) => {

@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import pool from "../../../../infrastructure/database/postgres.js";
+import pool from "../../../src/infrastructure/database/postgres.js";
 
 export type RefreshToken = {
   id: string;

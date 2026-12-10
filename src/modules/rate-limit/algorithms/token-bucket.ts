@@ -51,7 +51,8 @@ interface TokenBucketOptions {
 }
 
 export const tokenBucket = async ({ key, policy }: TokenBucketOptions) => {
-  const result = await redisClient.eval(luaScript, {
+  const timeoutMs = 1000;
+  const evalPromise = redisClient.eval(luaScript, {
     keys: [key],
     arguments: [
       String(policy.capacity),
@@ -60,6 +61,12 @@ export const tokenBucket = async ({ key, policy }: TokenBucketOptions) => {
       String(Date.now()),
     ],
   });
+
+  const timeoutPromise = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("Redis command timeout")), timeoutMs)
+  );
+
+  const result = await Promise.race([evalPromise, timeoutPromise]);
 
   const [allowed, remaining, retryAfter] = result as [number, number, number];
 

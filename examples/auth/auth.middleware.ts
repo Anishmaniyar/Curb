@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
-import { env } from "../../../config/env.config.js";
+import { env } from "../../src/config/env.config.js";
 
 declare global {
   namespace Express {

@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt, { type SignOptions } from "jsonwebtoken";
-import { env } from "../../../config/env.config.js";
+import { env } from "../../src/config/env.config.js";
 import {
   createUser,
   findUserByEmail,

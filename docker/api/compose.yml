@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    
+    environment:
+      - DATABASE_URL=postgres://user:curb-password@postgres:5432/curb
+      - REDIS_URL=redis://redis:6379
+      - PORT=8000
+      - JWT_ACCESS_SECRET=docker-dev-secret-change-me
+      - JWT_ACCESS_EXPIRES_IN=15m
+      - REFRESH_TOKEN_EXPIRES_IN=604800
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped

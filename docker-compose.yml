@@ -1,5 +1,7 @@
 name: "curb"
 
 include:
+  - docker/api/compose.yml
   - docker/postgres/compose.yml
   - docker/redis/compose.yml
+  - docker/nginx/compose.yml
