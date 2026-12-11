@@ -67,7 +67,15 @@ jobs:
 
       - name: Run database migrations
         run: |
-          echo "DATABASE_URL=postgres://user:curb-password@localhost:5433/curb" > .env
+          cat > .env <<'EOF'
+          PORT=8000
+          DATABASE_URL=postgres://user:curb-password@localhost:5433/curb
+          REDIS_URL=redis://localhost:6379
+          JWT_ACCESS_SECRET=ci-test-secret-change-me
+          JWT_ACCESS_EXPIRES_IN=15m
+          REFRESH_TOKEN_EXPIRES_IN=604800
+          EOF
+
           pnpm migrate:up
 
       - name: Wait for API
