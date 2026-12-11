@@ -54,6 +54,7 @@ k6 run --out json=results.json tests/load/baseline.js
 | Sustained | 10 | 1 min | Moderate load with rate limiting |
 | Spike | 10→100 | ~65s | Rapid traffic increase |
 | Stress | 50→200 | ~2.5 min | Gradual increase to find limits |
+| 500 VUs | 10→500 | ~8 min | Full load test with throughput + contention scenarios |
 
 ## Metrics Captured
 
